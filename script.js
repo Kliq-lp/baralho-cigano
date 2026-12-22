@@ -39,92 +39,27 @@ dimensionar(); addEventListener("resize", dimensionar);
   requestAnimationFrame(desenhar);
 })(0);
 
-// ---------- cartas do baralho cigano ----------
-const BARALHO = [
-  { nome: "A Chave", simbolo: "🗝", cor: "#c9a86a", palavra: "soluções e abertura de caminhos",
-    passado: "Você já encontrou uma resposta importante — mesmo que na época não tenha percebido.",
-    presente: "A solução que você procura está mais perto do que imagina. Confie na sua intuição.",
-    futuro: "Uma porta se abre. O que estava travado começa a fluir." },
-  { nome: "A Estrela", simbolo: "★", cor: "#a98fd0", palavra: "esperança e proteção espiritual",
-    passado: "Uma luz te guiou nos momentos difíceis — você nunca esteve sozinha.",
-    presente: "Sua energia está alinhada. É tempo de sonhar alto e confiar no caminho.",
-    futuro: "Reconhecimento e brilho próprio vêm aí. Continue sendo quem você é." },
-  { nome: "A Lua", simbolo: "☾", cor: "#8fa8d0", palavra: "intuição, sonhos e o inconsciente",
-    passado: "Sentimentos guardados ainda influenciam suas escolhas de hoje.",
-    presente: "Escute seus sonhos e sua intuição — eles estão tentando te contar algo.",
-    futuro: "Algo que estava escondido vem à tona, trazendo clareza." },
-  { nome: "O Sol", simbolo: "☀", cor: "#e0a458", palavra: "vitalidade, alegria e sucesso",
-    passado: "Uma fase luminosa deixou marcas boas que você carrega até hoje.",
-    presente: "Energia alta e coração aberto: aproveite para se mostrar ao mundo.",
-    futuro: "Um ciclo de alegria e conquistas se aproxima. Celebre cada passo." },
-  { nome: "O Coração", simbolo: "♥", cor: "#e8a7bf", palavra: "amor, afeto e verdade do sentimento",
-    passado: "Um amor ou vínculo marcou profundamente quem você se tornou.",
-    presente: "O sentimento pede verdade: fale do coração, sem medo.",
-    futuro: "Um encontro ou reconciliação aquece o caminho que vem." },
-  { nome: "A Âncora", simbolo: "⚓", cor: "#7fb3a3", palavra: "estabilidade, trabalho e segurança",
-    passado: "Você construiu bases sólidas, mesmo quando parecia que nada andava.",
-    presente: "Segurança e constância: é tempo de firmar o que você já plantou.",
-    futuro: "Estabilidade duradoura — no trabalho e na vida — se consolida." },
-  { nome: "O Trevo", simbolo: "☘", cor: "#8fc49a", palavra: "sorte pequena e alívio passageiro",
-    passado: "Pequenas sortes te livraram de problemas maiores. Gratidão abre caminho.",
-    presente: "Um alívio chega, mas pede atenção: não deixe a sorte passar distraída.",
-    futuro: "Uma oportunidade breve aparece — esteja pronta para agarrá-la." },
-  { nome: "Os Pássaros", simbolo: "🕊", cor: "#a8c8e8", palavra: "conversas, notícias e leveza",
-    passado: "Uma conversa antiga ainda ecoa nas suas decisões.",
-    presente: "Fale, escute, troque: a resposta vem pelo diálogo.",
-    futuro: "Notícias chegam voando — e trazem movimento pra sua vida." },
-  { nome: "A Casa", simbolo: "⌂", cor: "#d9a0b8", palavra: "lar, família e estrutura emocional",
-    passado: "Suas raízes explicam muito do que você busca hoje.",
-    presente: "Cuide do seu espaço e de quem mora no seu coração.",
-    futuro: "Um lar mais tranquilo — por dentro e por fora — se forma." },
-  { nome: "O Caminho", simbolo: "✦", cor: "#b39ddb", palavra: "escolhas e novos rumos",
-    passado: "Uma escolha antiga te trouxe exatamente até aqui. Nada foi em vão.",
-    presente: "Você está numa encruzilhada boa: qualquer rumo pede coragem.",
-    futuro: "Um novo caminho se desenha. Dê o primeiro passo sem olhar pra trás." }
-];
-
-const cartasEl = document.querySelectorAll(".carta");
-const btnEmbaralhar = document.getElementById("btn-embaralhar");
-const resultado = document.getElementById("resultado");
-const resultadoTexto = document.getElementById("resultado-texto");
-const btnResultadoWhats = document.getElementById("btn-resultado-whats");
-let embaralhando = false;
-
-btnEmbaralhar.addEventListener("click", () => {
-  if (embaralhando) return;
-  embaralhando = true;
-  resultado.hidden = true;
-  cartasEl.forEach(c => { c.classList.remove("virada"); c.classList.add("embaralhando"); });
-  btnEmbaralhar.textContent = "✦ Embaralhando… mentalize ✦";
-
-  setTimeout(() => {
-    cartasEl.forEach(c => c.classList.remove("embaralhando"));
-    const sorteadas = [...BARALHO].sort(() => Math.random() - 0.5).slice(0, 3);
-    const posicoes = ["passado", "presente", "futuro"];
-    const rotulos = ["Passado", "Presente", "Futuro"];
-
-    cartasEl.forEach((cartaEl, i) => {
-      const carta = sorteadas[i];
-      cartaEl.querySelector(".carta-frente").innerHTML =
-        `<span class="simbolo" style="color:${carta.cor}">${carta.simbolo}</span>` +
-        `<span class="nome">${carta.nome}</span>` +
-        `<span class="palavra">${carta.palavra}</span>`;
-      setTimeout(() => cartaEl.classList.add("virada"), 350 * i);
-    });
-
-    setTimeout(() => {
-      resultadoTexto.innerHTML = "<h3>✦ Sua tiragem se revelou</h3>" + sorteadas.map((carta, i) =>
-        `<p><strong>${rotulos[i]} — ${carta.nome}:</strong> ${carta[posicoes[i]]}</p>`).join("");
-      const nomes = sorteadas.map(c => c.nome).join(", ");
-      const msg = `Oi, Nanci! Fiz a tiragem no seu site e saíram as cartas: ${nomes}. Quero a leitura completa pra entender o que elas dizem pra mim ✨`;
-      btnResultadoWhats.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
-      resultado.hidden = false;
-      resultado.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      btnEmbaralhar.textContent = "✦ Embaralhar de novo ✦";
-      embaralhando = false;
-    }, 350 * 2 + 950);
-  }, 1300);
+// ---------- sua pergunta -> WhatsApp (sem sorteio: a leitura é com a Nanci) ----------
+let temaPergunta = "Amor e relacionamentos";
+const campoPergunta = document.getElementById("campo-pergunta");
+const btnPerguntaWhats = document.getElementById("btn-pergunta-whats");
+function atualizarPergunta() {
+  const texto = campoPergunta.value.trim();
+  let msg = `Oi, Nanci! Vim pelo seu site e quero uma leitura de baralho cigano. O tema que eu trago é: ${temaPergunta}.`;
+  msg += texto ? ` Minha pergunta: "${texto}"` : " Prefiro te contar minha pergunta na conversa.";
+  msg += " Pode me passar os detalhes? ✨";
+  btnPerguntaWhats.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+}
+document.querySelectorAll("#temas-pergunta .tema").forEach(tema => {
+  tema.addEventListener("click", () => {
+    document.querySelectorAll("#temas-pergunta .tema").forEach(t => t.classList.remove("ativo"));
+    tema.classList.add("ativo");
+    temaPergunta = tema.dataset.tema;
+    atualizarPergunta();
+  });
 });
+campoPergunta.addEventListener("input", atualizarPergunta);
+atualizarPergunta();
 
 // ---------- seletor de tema + planos -> WhatsApp ----------
 let temaAtual = "Amor e relacionamentos";
@@ -140,6 +75,121 @@ document.querySelectorAll(".tema").forEach(tema => {
     tema.classList.add("ativo");
     temaAtual = tema.dataset.tema;
     atualizarPlanos();
+
   });
 });
 atualizarPlanos();
+
+// ---------- bilhete da sorte por signo (inspiração leve, sem tiragem) ----------
+const BILHETES = {
+  "Áries": [
+    "Sua coragem de começar é um presente. Hoje, dê o primeiro passo com o coração leve.",
+    "A pressa pode esperar um pouquinho: respire, sorria e confie no seu fogo interior.",
+    "Alguém admira a sua energia mais do que você imagina. Continue sendo luz.",
+    "Um desejo antigo pede atenção. Escute-o com carinho e siga em frente."
+  ],
+  "Touro": [
+    "A calma que você cultiva floresce ao seu redor. Aproveite um prazer simples hoje.",
+    "Seu coração sabe o valor das coisas boas e duradouras. Confie no seu ritmo.",
+    "Um abraço, um café, um pôr do sol: a sorte mora nos detalhes que você aprecia.",
+    "Você merece descansar sem culpa. Recarregue as energias com o que te faz bem."
+  ],
+  "Gêmeos": [
+    "Uma conversa leve pode abrir uma porta bonita hoje. Fale com o coração aberto.",
+    "Sua curiosidade é uma bússola: siga aquela ideia que fez seus olhos brilharem.",
+    "Palavras gentis têm força. A sua pode alegrar o dia de alguém — e o seu também.",
+    "Mude de ares por um instante: uma caminhada curta pode clarear os pensamentos."
+  ],
+  "Câncer": [
+    "Seu carinho é abrigo para quem você ama. Hoje, permita-se também ser cuidado.",
+    "Ouça sua intuição com ternura: ela sussurra coisas bonitas para você.",
+    "Uma memória boa pode virar inspiração. Guarde o que aquece e solte o que pesa.",
+    "Seu lar interior está em paz quando você se trata com a mesma doçura que oferece."
+  ],
+  "Leão": [
+    "Seu brilho não precisa de permissão. Hoje, compartilhe sua alegria sem medo.",
+    "Um elogio sincero pode iluminar seu caminho — aceite-o de coração aberto.",
+    "Você nasceu para inspirar. Faça algo que celebre quem você é.",
+    "Generosidade combina com você: um gesto seu pode virar o dia de alguém."
+  ],
+  "Virgem": [
+    "Pequenos cuidados de hoje viram grandes colheitas amanhã. Confie no processo.",
+    "Você não precisa dar conta de tudo: escolha uma coisa e faça com amor.",
+    "Sua atenção aos detalhes é um dom. Alguém percebe — e agradece em silêncio.",
+    "Organize um cantinho, respire fundo: a clareza de fora acalma a de dentro."
+  ],
+  "Libra": [
+    "Beleza e harmonia te encontram quando você desacelera para percebê-las.",
+    "Uma gentileza sua pode equilibrar o dia de alguém. Espalhe leveza.",
+    "Escolha o que traz paz ao seu coração: esse é sempre um bom caminho.",
+    "Hoje é um bom dia para cercar-se de pessoas e coisas que te fazem sorrir."
+  ],
+  "Escorpião": [
+    "Sua profundidade é força. Transforme o que sente em algo bonito para você.",
+    "Um ciclo se fecha com gratidão e outro se abre com esperança. Confie.",
+    "Você enxerga além da superfície — use esse dom também a seu favor, com carinho.",
+    "Guardar um segredo bom no coração também é uma forma de celebrar a vida."
+  ],
+  "Sagitário": [
+    "O horizonte te chama: planeje um sonho, mesmo que pequeno, e sorria para ele.",
+    "Sua alegria é contagiante. Hoje, ela pode ser exatamente o que alguém precisa.",
+    "Aprender algo novo reacende sua chama. Permita-se ser iniciante outra vez.",
+    "A sorte acompanha quem caminha com esperança. Siga, leve e confiante."
+  ],
+  "Capricórnio": [
+    "Seu esforço silencioso constrói coisas grandes. Reconheça o quanto já caminhou.",
+    "Hoje, permita-se colher um pouco do que plantou. Você merece celebrar.",
+    "Paciência e constância são suas aliadas — e os resultados vêm, no tempo certo.",
+    "Um descanso merecido também faz parte da subida. Recarregue sem culpa."
+  ],
+  "Aquário": [
+    "Sua maneira única de ver o mundo é um presente. Compartilhe uma ideia hoje.",
+    "Amizades verdadeiras são tesouro: mande uma mensagem carinhosa para alguém.",
+    "Inovar também é cuidar: um pequeno gesto diferente pode renovar seu dia.",
+    "O futuro que você imagina começa com a esperança que você cultiva agora."
+  ],
+  "Peixes": [
+    "Seu coração sensível percebe o que os olhos não veem. Confie nessa doçura.",
+    "Sonhar acordado também é se cuidar: reserve um instante para imaginar coisas boas.",
+    "Uma música, uma oração, um momento de silêncio podem renovar sua alma hoje.",
+    "Sua compaixão abraça o mundo. Não se esqueça de abraçar a si também."
+  ]
+};
+const SIMBOLOS = {
+  "Áries": "♈", "Touro": "♉", "Gêmeos": "♊", "Câncer": "♋", "Leão": "♌", "Virgem": "♍",
+  "Libra": "♎", "Escorpião": "♏", "Sagitário": "♐", "Capricórnio": "♑", "Aquário": "♒", "Peixes": "♓"
+};
+const bilhetinho = document.getElementById("bilhetinho");
+const bilhetinhoSigno = document.getElementById("bilhetinho-signo");
+const bilhetinhoTexto = document.getElementById("bilhetinho-texto");
+const bilhetinhoBotoes = document.getElementById("bilhetinho-botoes");
+const btnOutroBilhete = document.getElementById("btn-outro-bilhete");
+const btnBilheteWhats = document.getElementById("btn-bilhete-whats");
+let signoAtual = null;
+let ultimoBilhete = -1;
+
+function tirarBilhete(signo) {
+  const frases = BILHETES[signo];
+  let indice;
+  do { indice = Math.floor(Math.random() * frases.length); }
+  while (frases.length > 1 && indice === ultimoBilhete && signo === signoAtual);
+  signoAtual = signo;
+  ultimoBilhete = indice;
+  const frase = frases[indice];
+  bilhetinhoSigno.textContent = `${SIMBOLOS[signo]} bilhete da sorte · ${signo} ${SIMBOLOS[signo]}`;
+  bilhetinhoTexto.textContent = `“${frase}”`;
+  const msg = `Oi, Nanci! Tirei um bilhete da sorte no seu site ✨ Sou de ${signo} e o meu bilhete dizia: "${frase}" Fiquei com vontade de fazer uma leitura de verdade com você. Pode me passar os detalhes?`;
+  btnBilheteWhats.href = `https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`;
+  bilhetinhoBotoes.hidden = false;
+  bilhetinho.classList.remove("abrindo");
+  void bilhetinho.offsetWidth; // reinicia a animação de abrir
+  bilhetinho.classList.add("abrindo");
+}
+document.querySelectorAll("#signos .signo").forEach(botao => {
+  botao.addEventListener("click", () => {
+    document.querySelectorAll("#signos .signo").forEach(b => b.classList.remove("ativo"));
+    botao.classList.add("ativo");
+    tirarBilhete(botao.dataset.signo);
+  });
+});
+btnOutroBilhete.addEventListener("click", () => { if (signoAtual) tirarBilhete(signoAtual); });

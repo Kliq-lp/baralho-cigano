@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nanci — Leitura de Baralho Cigano</title>
-<meta name="description" content="Leitura de baralho cigano e tarô alquímico com acolhimento e proximidade. Faça sua tiragem e fale direto com a Nanci no WhatsApp.">
+<meta name="description" content="Leitura de baralho cigano e tarô alquímico com acolhimento e proximidade. Traga sua pergunta e fale direto com a Nanci no WhatsApp.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,8 @@
 <header class="topo">
   <a class="logo" href="#"><span class="logo-lua">☾</span> Nanci <small>baralho cigano</small></a>
   <nav class="menu" id="menu">
-    <a href="#tiragem">Tiragem</a>
+    <a href="#pergunta">Sua pergunta</a>
+    <a href="#bilhete">Bilhete da sorte</a>
     <a href="#leituras">Leituras</a>
     <a href="#sobre">Sobre</a>
     <a href="#depoimentos">Depoimentos</a>
@@ -33,43 +34,82 @@
     <div class="hero-texto reveal">
       <p class="selo">✦ leitura de baralho cigano &amp; tarô alquímico ✦</p>
       <h1>As cartas já sabem.<br><em>Você só precisa escutar.</em></h1>
-      <p class="hero-sub">Sou a Nanci. Leio o baralho cigano com acolhimento, sem robô e sem intermediário: você fala direto comigo, no seu tempo, sobre o que realmente importa pra você.</p>
+      <p class="hero-sub">Sou a Nanci. Leio o baralho cigano com acolhimento e sem intermediário: você fala direto comigo, no seu tempo, sobre o que realmente importa pra você.</p>
       <div class="hero-botoes">
-        <a class="btn" href="#tiragem">Fazer minha tiragem ✦</a>
+        <a class="btn" href="#pergunta">Trazer minha pergunta ✦</a>
         <a class="btn btn-claro" href="https://wa.me/5511999999999?text=Oi%2C%20Nanci!%20Quero%20agendar%20uma%20leitura%20%E2%9C%A8" target="_blank" rel="noopener">Falar com a Nanci</a>
       </div>
       <ul class="hero-numeros">
         <li><strong>100%</strong><span>online, de onde você estiver</span></li>
-        <li><strong>Direto</strong><span>comigo, sem chatbot</span></li>
+        <li><strong>Direto</strong><span>comigo, pessoa pra pessoa</span></li>
         <li><strong>Sigilo</strong><span>absoluto, sempre</span></li>
       </ul>
     </div>
     <figure class="hero-foto reveal">
-      <img src="hero.jpg" alt="Cigana oriental do deserto com véu, em aquarela pastel, segurando cartas do baralho cigano">
-      <figcaption class="hero-cartao">☾ “A cigana do deserto guia a leitura”</figcaption>
+      <img src="hero.jpg" alt="Mesa de leitura em aquarela pastel: cartas do baralho cigano, velas, cristais e lua crescente sobre dunas do deserto">
+      <figcaption class="hero-cartao">☾ “A mesa se prepara, a pergunta se clareia”</figcaption>
     </figure>
   </section>
 
-  <!-- TIRAGEM INTERATIVA -->
-  <section class="secao tiragem" id="tiragem">
+  <!-- SUA PERGUNTA -->
+  <section class="secao pergunta" id="pergunta">
     <div class="cabeca reveal">
-      <p class="selo">✦ tiragem gratuita de boas-vindas ✦</p>
-      <h2>Mentalize sua pergunta…</h2>
-      <p>Respire fundo, pense naquilo que você quer saber e embaralhe. Três cartas vão se revelar: <strong>passado, presente e futuro</strong>. É só um gostinho — a leitura completa, comigo, vai muito além.</p>
+      <p class="selo">✦ com respeito e no seu tempo ✦</p>
+      <h2>Qual pergunta você traz?</h2>
+      <p>Respire fundo e mentalize aquilo que você quer compreender. Escolha o tema, escreva sua pergunta com suas palavras — ou só guarde ela no coração — e me chame. A leitura acontece comigo, na mesa, com calma e respeito.</p>
     </div>
 
-    <div class="mesa reveal">
-      <div class="cartas" id="cartas">
-        <div class="carta" data-pos="Passado"><div class="carta-inner"><div class="carta-verso"><span>☾</span></div><div class="carta-frente"></div></div><p class="carta-rotulo">Passado</p></div>
-        <div class="carta" data-pos="Presente"><div class="carta-inner"><div class="carta-verso"><span>★</span></div><div class="carta-frente"></div></div><p class="carta-rotulo">Presente</p></div>
-        <div class="carta" data-pos="Futuro"><div class="carta-inner"><div class="carta-verso"><span>☀</span></div><div class="carta-frente"></div></div><p class="carta-rotulo">Futuro</p></div>
+    <div class="pergunta-caixa reveal">
+      <div class="temas" id="temas-pergunta">
+        <button class="tema ativo" data-tema="Amor e relacionamentos"><span>♥</span>Amor</button>
+        <button class="tema" data-tema="Trabalho e prosperidade"><span>⚓</span>Trabalho</button>
+        <button class="tema" data-tema="Espiritualidade e autoconhecimento"><span>☾</span>Espiritual</button>
+        <button class="tema" data-tema="Leitura geral da minha vida"><span>★</span>Geral</button>
       </div>
-      <button class="btn btn-grande" id="btn-embaralhar">✦ Embaralhar e revelar ✦</button>
-      <div class="resultado" id="resultado" hidden>
-        <div id="resultado-texto"></div>
-        <p class="resultado-cta">Quer entender o que essas cartas dizem sobre a <em>sua</em> história?</p>
-        <a class="btn" id="btn-resultado-whats" href="#" target="_blank" rel="noopener">Quero a leitura completa no WhatsApp</a>
+      <label class="pergunta-rotulo" for="campo-pergunta">Sua pergunta <small>(se quiser escrever — pode deixar em branco e só mentalizar)</small></label>
+      <textarea id="campo-pergunta" rows="3" maxlength="300" placeholder="Ex.: Quero entender melhor esse momento do meu relacionamento…"></textarea>
+      <a class="btn btn-grande" id="btn-pergunta-whats" href="#" target="_blank" rel="noopener">Pedir minha leitura no WhatsApp ✦</a>
+      <p class="nota">A mensagem já vai prontinha com o tema e a sua pergunta. Quem responde sou eu, pessoalmente.</p>
+    </div>
+  </section>
+
+  <!-- BILHETE DA SORTE -->
+  <section class="secao bilhete" id="bilhete">
+    <div class="cabeca reveal">
+      <p class="selo">✦ um carinho pra você ✦</p>
+      <h2>Tire um bilhete da sorte para o seu signo ✨</h2>
+      <p>Escolha o seu signo e receba uma frase de inspiração para o seu dia. É só um bilhetinho de carinho — a leitura de verdade acontece comigo, na mesa, com calma e respeito.</p>
+    </div>
+
+    <div class="signos reveal" id="signos" role="group" aria-label="Escolha o seu signo">
+      <button class="signo" data-signo="Áries"><span aria-hidden="true">♈</span>Áries</button>
+      <button class="signo" data-signo="Touro"><span aria-hidden="true">♉</span>Touro</button>
+      <button class="signo" data-signo="Gêmeos"><span aria-hidden="true">♊</span>Gêmeos</button>
+      <button class="signo" data-signo="Câncer"><span aria-hidden="true">♋</span>Câncer</button>
+      <button class="signo" data-signo="Leão"><span aria-hidden="true">♌</span>Leão</button>
+      <button class="signo" data-signo="Virgem"><span aria-hidden="true">♍</span>Virgem</button>
+      <button class="signo" data-signo="Libra"><span aria-hidden="true">♎</span>Libra</button>
+      <button class="signo" data-signo="Escorpião"><span aria-hidden="true">♏</span>Escorpião</button>
+      <button class="signo" data-signo="Sagitário"><span aria-hidden="true">♐</span>Sagitário</button>
+      <button class="signo" data-signo="Capricórnio"><span aria-hidden="true">♑</span>Capricórnio</button>
+      <button class="signo" data-signo="Aquário"><span aria-hidden="true">♒</span>Aquário</button>
+      <button class="signo" data-signo="Peixes"><span aria-hidden="true">♓</span>Peixes</button>
+    </div>
+
+    <div class="bilhetinho-palco reveal">
+      <div class="bilhetinho" id="bilhetinho" aria-live="polite">
+        <span class="bilhetinho-faisca faisca-1" aria-hidden="true">✦</span>
+        <span class="bilhetinho-faisca faisca-2" aria-hidden="true">✨</span>
+        <span class="bilhetinho-faisca faisca-3" aria-hidden="true">☾</span>
+        <p class="bilhetinho-signo" id="bilhetinho-signo">☾ seu bilhetinho ☾</p>
+        <p class="bilhetinho-texto" id="bilhetinho-texto">Toque no seu signo aqui em cima e o bilhetinho se abre pra você…</p>
+        <p class="bilhetinho-assinatura">— com carinho, Nanci</p>
       </div>
+      <div class="bilhetinho-botoes" id="bilhetinho-botoes" hidden>
+        <button class="btn btn-claro" id="btn-outro-bilhete" type="button">Tirar outro bilhete ✦</button>
+        <a class="btn" id="btn-bilhete-whats" href="#" target="_blank" rel="noopener">Quero uma leitura com a Nanci</a>
+      </div>
+      <p class="nota">Bilhete de inspiração, só pra aquecer o coração. Para olhar suas cartas de verdade, me chama no WhatsApp.</p>
     </div>
   </section>
 
@@ -116,8 +156,8 @@
     <div class="sobre-texto reveal">
       <p class="selo">✦ prazer, Nanci ✦</p>
       <h2>Proximidade de verdade, sem intermediários</h2>
-      <p>Eu trabalho sozinha e faço questão disso: quem te atende, quem embaralha e quem interpreta sou eu. Nada de mensagem automática, nada de robô — conversa de pessoa pra pessoa, do meu jeito acolhedor.</p>
-      <p>Minha leitura segue a tradição do <strong>baralho cigano</strong> (referência da Kátia Bastos) e do <strong>tarô alquímico</strong> (referência do Joel Aleixo), guiada pela energia da cigana oriental do deserto — véu, areia, lua e estrela.</p>
+      <p>Eu trabalho sozinha e faço questão disso: quem te atende, quem embaralha e quem interpreta sou eu. Conversa de pessoa pra pessoa, do meu jeito acolhedor.</p>
+      <p>Minha leitura segue a tradição do <strong>baralho cigano</strong> (referência da Kátia Bastos) e do <strong>tarô alquímico</strong> (referência do Joel Aleixo), inspirada na tradição cigana oriental do deserto — véu, areia, lua e estrela.</p>
       <ul class="checklist">
         <li>✦ Atendimento online, com hora marcada</li>
         <li>✦ Sigilo absoluto sobre tudo que você compartilhar</li>
@@ -141,7 +181,7 @@
     </div>
     <div class="depoimentos reveal">
       <article><p class="estrelas">★★★★★</p><p>“Eu cheguei achando que queria uma resposta e saí entendendo a pergunta. A Nanci fala com uma calma que abraça.”</p><footer>— M., leitura de amor (exemplo)</footer></article>
-      <article><p class="estrelas">★★★★★</p><p>“Nada de robô, nada de texto pronto. Ela ouviu minha história inteira antes de virar a primeira carta.”</p><footer>— R., leitura completa (exemplo)</footer></article>
+      <article><p class="estrelas">★★★★★</p><p>“Nada de texto pronto. Ela ouviu minha história inteira, com calma, antes de começar a leitura.”</p><footer>— R., leitura completa (exemplo)</footer></article>
       <article><p class="estrelas">★★★★★</p><p>“Os áudios dela eu escuto até hoje. Foi uma orientação, não uma sentença — exatamente o que eu precisava.”</p><footer>— A., tarô alquímico (exemplo)</footer></article>
     </div>
   </section>
