@@ -1,5 +1,5 @@
 // Nanci — Leitura de Baralho Cigano (protótipo)
-const WHATS = "5511999999999"; // placeholder — trocar pelo WhatsApp real da Nanci
+const WHATS = "5519996596168"; // placeholder — trocar pelo WhatsApp real da Nanci
 
 // ---------- menu mobile ----------
 const hamburguer = document.getElementById("hamburguer");
