@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nanci — Leitura de Baralho Cigano</title>
+<meta name="description" content="Leitura de baralho cigano e tarô alquímico com acolhimento e proximidade. Faça sua tiragem e fale direto com a Nanci no WhatsApp.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="estrelas" aria-hidden="true"></canvas>
+
+<header class="topo">
+  <a class="logo" href="#"><span class="logo-lua">☾</span> Nanci <small>baralho cigano</small></a>
+  <nav class="menu" id="menu">
+    <a href="#tiragem">Tiragem</a>
+    <a href="#leituras">Leituras</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#faq">Dúvidas</a>
+  </nav>
+  <a class="btn btn-pequeno" href="https://wa.me/5511999999999?text=Oi%2C%20Nanci!%20Quero%20saber%20sobre%20uma%20leitura%20de%20baralho%20cigano%20%E2%9C%A8" target="_blank" rel="noopener">WhatsApp</a>
+  <button class="hamburguer" id="hamburguer" aria-label="Abrir menu">☰</button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-texto reveal">
+      <p class="selo">✦ leitura de baralho cigano &amp; tarô alquímico ✦</p>
+      <h1>As cartas já sabem.<br><em>Você só precisa escutar.</em></h1>
+      <p class="hero-sub">Sou a Nanci. Leio o baralho cigano com acolhimento, sem robô e sem intermediário: você fala direto comigo, no seu tempo, sobre o que realmente importa pra você.</p>
+      <div class="hero-botoes">
+        <a class="btn" href="#tiragem">Fazer minha tiragem ✦</a>
+        <a class="btn btn-claro" href="https://wa.me/5511999999999?text=Oi%2C%20Nanci!%20Quero%20agendar%20uma%20leitura%20%E2%9C%A8" target="_blank" rel="noopener">Falar com a Nanci</a>
+      </div>
+      <ul class="hero-numeros">
+        <li><strong>100%</strong><span>online, de onde você estiver</span></li>
+        <li><strong>Direto</strong><span>comigo, sem chatbot</span></li>
+        <li><strong>Sigilo</strong><span>absoluto, sempre</span></li>
+      </ul>
+    </div>
+    <figure class="hero-foto reveal">
+      <img src="hero.jpg" alt="Cigana oriental do deserto com véu, em aquarela pastel, segurando cartas do baralho cigano">
+      <figcaption class="hero-cartao">☾ “A cigana do deserto guia a leitura”</figcaption>
+    </figure>
+  </section>
+
+  <!-- TIRAGEM INTERATIVA -->
+  <section class="secao tiragem" id="tiragem">
+    <div class="cabeca reveal">
+      <p class="selo">✦ tiragem gratuita de boas-vindas ✦</p>
+      <h2>Mentalize sua pergunta…</h2>
+      <p>Respire fundo, pense naquilo que você quer saber e embaralhe. Três cartas vão se revelar: <strong>passado, presente e futuro</strong>. É só um gostinho — a leitura completa, comigo, vai muito além.</p>
+    </div>
+
+    <div class="mesa reveal">
+      <div class="cartas" id="cartas">
+        <div class="carta" data-pos="Passado"><div class="carta-inner"><div class="carta-verso"><span>☾</span></div><div class="carta-frente"></div></div><p class="carta-rotulo">Passado</p></div>
+        <div class="carta" data-pos="Presente"><div class="carta-inner"><div class="carta-verso"><span>★</span></div><div class="carta-frente"></div></div><p class="carta-rotulo">Presente</p></div>
+        <div class="carta" data-pos="Futuro"><div class="carta-inner"><div class="carta-verso"><span>☀</span></div><div class="carta-frente"></div></div><p class="carta-rotulo">Futuro</p></div>
+      </div>
+      <button class="btn btn-grande" id="btn-embaralhar">✦ Embaralhar e revelar ✦</button>
+      <div class="resultado" id="resultado" hidden>
+        <div id="resultado-texto"></div>
+        <p class="resultado-cta">Quer entender o que essas cartas dizem sobre a <em>sua</em> história?</p>
+        <a class="btn" id="btn-resultado-whats" href="#" target="_blank" rel="noopener">Quero a leitura completa no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEITURAS / SELETOR -->
+  <section class="secao" id="leituras">
+    <div class="cabeca reveal">
+      <p class="selo">✦ escolha sua leitura ✦</p>
+      <h2>O que o seu coração procura?</h2>
+      <p>Toque no tema que mais conversa com você agora. Eu já deixo a mensagem prontinha pra cair no meu WhatsApp.</p>
+    </div>
+    <div class="temas reveal" id="temas">
+      <button class="tema ativo" data-tema="Amor e relacionamentos" data-icone="♥"><span>♥</span>Amor</button>
+      <button class="tema" data-tema="Trabalho e prosperidade" data-icone="⚓"><span>⚓</span>Trabalho</button>
+      <button class="tema" data-tema="Espiritualidade e autoconhecimento" data-icone="☾"><span>☾</span>Espiritual</button>
+      <button class="tema" data-tema="Leitura geral da minha vida" data-icone="★"><span>★</span>Geral</button>
+    </div>
+    <div class="planos reveal">
+      <article class="plano">
+        <h3>Leitura Essencial</h3>
+        <p class="preco">R$ 80 <small>valor de exemplo</small></p>
+        <ul><li>Uma pergunta, direto ao ponto</li><li>Áudios explicando cada carta</li><li>Foto da tiragem pra você guardar</li></ul>
+        <a class="btn btn-claro btn-plano" data-plano="Leitura Essencial" href="#" target="_blank" rel="noopener">Quero essa</a>
+      </article>
+      <article class="plano destaque">
+        <p class="plano-selo">mais procurada</p>
+        <h3>Leitura Completa</h3>
+        <p class="preco">R$ 150 <small>valor de exemplo</small></p>
+        <ul><li>Mesa completa: passado, presente e futuro</li><li>Amor, trabalho e espiritualidade</li><li>Conversa comigo durante a leitura</li><li>Foto da mesa + resumo em áudio</li></ul>
+        <a class="btn btn-plano" data-plano="Leitura Completa" href="#" target="_blank" rel="noopener">Quero essa</a>
+      </article>
+      <article class="plano">
+        <h3>Tarô Alquímico</h3>
+        <p class="preco">R$ 180 <small>valor de exemplo</small></p>
+        <ul><li>Leitura profunda de autoconhecimento</li><li>Referência do tarô alquímico</li><li>Áudios + foto da tiragem</li></ul>
+        <a class="btn btn-claro btn-plano" data-plano="Tarô Alquímico" href="#" target="_blank" rel="noopener">Quero essa</a>
+      </article>
+    </div>
+    <p class="nota reveal">Valores ilustrativos de protótipo — a Nanci confirma o valor certinho no WhatsApp, sem surpresa.</p>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="secao sobre" id="sobre">
+    <figure class="sobre-foto reveal"><img src="mesa.jpg" alt="Mesa de leitura com cartas ciganas, velas e cristais em aquarela pastel"></figure>
+    <div class="sobre-texto reveal">
+      <p class="selo">✦ prazer, Nanci ✦</p>
+      <h2>Proximidade de verdade, sem intermediários</h2>
+      <p>Eu trabalho sozinha e faço questão disso: quem te atende, quem embaralha e quem interpreta sou eu. Nada de mensagem automática, nada de robô — conversa de pessoa pra pessoa, do meu jeito acolhedor.</p>
+      <p>Minha leitura segue a tradição do <strong>baralho cigano</strong> (referência da Kátia Bastos) e do <strong>tarô alquímico</strong> (referência do Joel Aleixo), guiada pela energia da cigana oriental do deserto — véu, areia, lua e estrela.</p>
+      <ul class="checklist">
+        <li>✦ Atendimento online, com hora marcada</li>
+        <li>✦ Sigilo absoluto sobre tudo que você compartilhar</li>
+        <li>✦ Áudios e foto da tiragem pra você revisitar</li>
+        <li>✦ Sem promessas milagrosas: orientação e clareza</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa reveal">
+    <img src="detalhe.jpg" alt="Símbolos ciganos em aquarela pastel: lua, estrela, chave, coração e âncora sobre dunas do deserto">
+    <blockquote>“Conforme você vai olhando as cartas, você vai sabendo o que você quer.”</blockquote>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section class="secao" id="depoimentos">
+    <div class="cabeca reveal">
+      <p class="selo">✦ quem já leu comigo ✦</p>
+      <h2>Palavras de quem passou pela mesa</h2>
+      <p class="nota">Depoimentos de exemplo do protótipo.</p>
+    </div>
+    <div class="depoimentos reveal">
+      <article><p class="estrelas">★★★★★</p><p>“Eu cheguei achando que queria uma resposta e saí entendendo a pergunta. A Nanci fala com uma calma que abraça.”</p><footer>— M., leitura de amor (exemplo)</footer></article>
+      <article><p class="estrelas">★★★★★</p><p>“Nada de robô, nada de texto pronto. Ela ouviu minha história inteira antes de virar a primeira carta.”</p><footer>— R., leitura completa (exemplo)</footer></article>
+      <article><p class="estrelas">★★★★★</p><p>“Os áudios dela eu escuto até hoje. Foi uma orientação, não uma sentença — exatamente o que eu precisava.”</p><footer>— A., tarô alquímico (exemplo)</footer></article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="secao" id="faq">
+    <div class="cabeca reveal">
+      <p class="selo">✦ dúvidas frequentes ✦</p>
+      <h2>Antes de embaralhar</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>Como funciona a leitura online?</summary><p>Você chama no WhatsApp, a gente combina o horário e o tema. Na hora marcada, eu embaralho pensando em você, monto a mesa e te mando foto da tiragem com áudios explicando cada carta. Você pode perguntar durante a leitura.</p></details>
+      <details><summary>Preciso saber a pergunta certa?</summary><p>Não. Muita gente chega sem saber nem o que quer — e tudo bem. Conforme as cartas vão abrindo, a pergunta se clareia. Se preferir, a leitura geral mostra o momento da sua vida como um todo.</p></details>
+      <details><summary>É sigiloso mesmo?</summary><p>Absolutamente. O que você compartilha comigo fica entre nós. Não gravo, não repasso e não uso sua história em lugar nenhum.</p></details>
+      <details><summary>Você faz leitura pra outra pessoa?</summary><p>Leio pra você e sobre você. Não faço leitura pra espiar a vida de terceiros — a orientação é sempre pra quem está na mesa comigo.</p></details>
+      <details><summary>Como pago?</summary><p>Pix, combinado no WhatsApp antes da leitura. Simples e sem taxa escondida.</p></details>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-final reveal">
+    <p class="selo">✦ sua vez ✦</p>
+    <h2>A lua já subiu.<br>Vamos olhar suas cartas?</h2>
+    <p>Me chama no WhatsApp e me conta, com suas palavras, o que você procura. Eu respondo pessoalmente.</p>
+    <a class="btn btn-grande" href="https://wa.me/5511999999999?text=Oi%2C%20Nanci!%20Vim%20pelo%20site%20e%20quero%20uma%20leitura%20de%20baralho%20cigano%20%E2%9C%A8" target="_blank" rel="noopener">Chamar a Nanci no WhatsApp</a>
+    <p class="nota">(11) 99999-9999 · número de exemplo do protótipo</p>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>☾ Nanci — Leitura de Baralho Cigano · protótipo para aprovação</p>
+  <p class="nota">Leitura espiritual de orientação e autoconhecimento. Não substitui aconselhamento médico, jurídico ou psicológico.</p>
+</footer>
+
+<a class="whats-flutuante" href="https://wa.me/5511999999999?text=Oi%2C%20Nanci!%20Quero%20uma%20leitura%20de%20baralho%20cigano%20%E2%9C%A8" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.6.8 5 2.3 7L4.6 28l6.3-1.7c1.5.8 3.3 1.3 5.1 1.3 6.6 0 12-5.3 12-11.9C28 8.3 22.6 3 16 3zm0 21.8c-1.6 0-3.2-.4-4.6-1.3l-.3-.2-3.7 1 1-3.6-.2-.4a9.7 9.7 0 0 1-1.5-5.2C6.7 9.6 10.9 5.5 16 5.5s9.3 4.1 9.3 9.3-4.1 10-9.3 10zm5.1-7.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1a7.6 7.6 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script src="script.js"></script>
+</body>
+</html>
